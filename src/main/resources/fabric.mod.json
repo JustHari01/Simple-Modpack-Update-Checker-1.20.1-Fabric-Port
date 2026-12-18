@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "simple-modpack-update-checker",
+  "version": "${version}",
+  "name": "Simple Modpack Update Checker (UNOFFICIAL)",
+  "description": "simple mod to check if modpack is up to date",
+  "authors": [
+    "LifeIsAParadox/Wohlhabend"
+  ],
+  "contact": {
+    "sources": "https://github.com/JustHari01/Simple-Modpack-Update-Checker-1.20.1-Fabric-Port",
+    "issues": "https://github.com/JustHari01/Simple-Modpack-Update-Checker-1.20.1-Fabric-Port/issues"
+  },
+  "license": "MIT",
+  "icon": "assets/simple-modpack-update-checker/icon.png",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      "de.hysky.SimpleModpackUpdateChecker"
+    ]
+  },
+  "mixins": [
+    "simple-modpack-update-checker.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.16.10",
+    "minecraft": "1.20.1",
+    "java": ">=17"
+  },
+  "custom": {
+    "modmenu": {
+      "links": {
+        "modmenu.modrinth": "https://modrinth.com/mod/smuc"
+      }
+    }
+  }
+}
