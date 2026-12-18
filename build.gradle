@@ -19,3 +19,15 @@ processResources {
 java { toolchain.languageVersion = JavaLanguageVersion.of(17); withSourcesJar() }
 tasks.withType(JavaCompile).configureEach { options.release = 17; options.encoding = 'UTF-8' }
 jar { from('LICENSE') }
+
+// Run against a fresh directory, leaving game profiles and worlds untouched.
+tasks.register('verifyConfigAndHttp', JavaExec) {
+    dependsOn testClasses
+    classpath = sourceSets.test.runtimeClasspath
+    mainClass = 'de.hysky.BackportChecks'
+    doFirst {
+        workingDir = java.nio.file.Files.createTempDirectory(
+            layout.buildDirectory.get().asFile.toPath(), 'smuc-check-'
+        ).toFile()
+    }
+}
